@@ -1,0 +1,69 @@
+/* VOICE: herramienta técnica sobria, como una memoria de cálculo bien diagramada.
+   IDEA: el cuadro de áreas de un plano de lotización, con su reparto del suelo dibujado.
+   PICTURE: franja de reparto del suelo a escala, con densidad y área verde grandes al lado.
+   COLOUR and TYPE: papel #f5f4ef, tinta #243d35, acento lima #d8ee82; Arial + Georgia itálica (estilo de escala.).
+   LAYOUT: entradas a la izquierda en tarjeta blanca, resultados vivos a la derecha en panel salvia; tablas debajo. */
+:root{color-scheme:light dark;
+--paper:light-dark(#f5f4ef,#111815);--ink:light-dark(#243d35,#e4ebe5);--muted:light-dark(#68776e,#9aa8a0);
+--line:light-dark(#dce1d8,#2a3832);--card:light-dark(#fff,#18211d);--sage:light-dark(#e6ece0,#1c2a23);
+--accent:#d8ee82;--ok:light-dark(#2f6b45,#8fd19e);--warn:light-dark(#9a6a12,#e6c171);--bad:light-dark(#a4362f,#f0928a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{border-bottom:1px solid var(--line);padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700}
+.brand i{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;font-style:normal;font-size:15px}
+.tag{font-size:12px;background:var(--sage);border-radius:4px;padding:2px 6px;font-weight:400;color:var(--muted)}
+.kick{font-size:13px;color:var(--muted);margin:40px 0 8px}
+h1{font-size:clamp(34px,5.5vw,56px);line-height:1.05;font-weight:500;margin:0 0 14px;text-wrap:balance}
+h1 em{font-family:Georgia,serif;font-weight:400}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 28px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:clip;background:var(--card)}
+.inputs{padding:22px}.out{background:var(--sage);padding:22px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 6px}
+fieldset:first-child{border-top:0;padding-top:0}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 14px}
+label{display:block;font-size:13px;color:var(--muted)}
+input,select{display:block;width:100%;margin-top:4px;font:16px Arial,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);min-height:44px}
+.chk input{width:20px;height:20px;min-height:0;margin:0}
+.hint{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 12px}
+.calc div{background:var(--sage);border-radius:8px;padding:8px 10px}
+.calc b{display:block;font-family:Georgia,serif;font-weight:400;font-size:19px;line-height:1.2}
+.calc span{font-size:12.5px;color:var(--muted)}
+.apx{border:1px solid var(--line);border-radius:10px;padding:8px 10px 0}.apx .chk{min-height:40px;font-size:13px}
+input:disabled{opacity:.45}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.big b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,3.4vw,38px);line-height:1.1}
+.big span{font-size:13px;color:var(--muted)}
+.bar{display:flex;height:64px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar div{height:100%}
+.legend{display:flex;flex-direction:column;gap:5px;margin:10px 0 16px;font-size:13px}
+.legend span{display:grid;grid-template-columns:12px 1fr auto 52px;gap:8px;align-items:center}.legend b{font-weight:400;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}.legend em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.legend i{width:12px;height:12px;border-radius:2px;flex:none}
+.sum{font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.sum p{margin:4px 0}
+.st{font-weight:700;white-space:nowrap}.st.ok{color:var(--ok)}.st.warn{color:var(--warn)}.st.bad{color:var(--bad)}
+section.band{padding:36px 0 8px}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:500}
+h2 em{font-family:Georgia,serif;font-weight:400}
+.note{color:var(--muted);font-size:14px;max-width:80ch;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:400;background:var(--sage)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.f{font-size:12.5px;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+button{font:15px Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+details{margin-top:10px}summary{cursor:pointer;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer a,.note a{color:inherit}
+.pill{display:inline-block;background:var(--accent);color:#243d35;border-radius:4px;padding:1px 6px;font-size:12px}
+@media(min-width:861px){.stick{position:sticky;top:16px}}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
+@media(max-width:600px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar div{transition:flex-basis .35s ease}}

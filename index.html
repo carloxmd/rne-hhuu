@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hhuu · Habilitaciones urbanas</title>
+<meta name="claude:search" content="Calculadora de habilitaciones urbanas residenciales según el Reglamento Nacional de Edificaciones del Perú. Se ingresa el cuadro de áreas de un proyecto y la página calcula aportes reglamentarios, verifica lotes y vías, y muestra indicadores de densidad, edificabilidad y área verde por habitante, con contraste frente a normas de otros países de la región. Estilo sobrio de herramienta técnica, fondo papel y tinta verde.">
+<link rel="stylesheet" href="css/estilos.css">
+
+
+</head>
+<body>
+<header class="top"><div class="wrap brand"><i>↗</i>hhuu. <span class="tag">v1.0</span></div></header>
+<div class="wrap">
+<p class="kick">Habilitaciones urbanas residenciales · RNE TH.010 y GH.020 · Ley 31313</p>
+<h1>Del cuadro de áreas a la <em>ciudad habitable.</em></h1>
+<p class="lead">Ingresa el cuadro de áreas de tu habilitación. La calculadora verifica aportes y estándares del RNE y mide densidad, edificabilidad y espacio público por habitante.</p>
+
+<div class="main">
+<form class="inputs" id="f" autocomplete="off">
+<fieldset><legend>Terreno</legend><div class="grid">
+<label>Área bruta del terreno (m²)<input id="bruta" type="text" inputmode="decimal" class="num"></label>
+<label>Afectaciones y/o reservas (m²)<input id="desc" type="text" inputmode="decimal" class="num"></label>
+<label>Tipo de habilitación (TH.010)<select id="tipo"></select></label>
+<label>Habitantes por vivienda<input id="hpv" type="number" min="1" step="1" inputmode="numeric"></label>
+</div>
+<p class="hint" id="h_base"></p>
+<label class="chk"><input id="deficit" type="checkbox"> Zona con déficit de recreación pública según el plan</label>
+</fieldset>
+<fieldset><legend>Cuadro de aportes del proyecto (m²)</legend>
+<p class="hint">Mínimos exigidos para el tipo seleccionado. Marca la redención en dinero cuando el aporte no se entregará en terreno: no se contabiliza como área.</p>
+<div class="grid ap" id="aps"></div>
+<div class="grid" style="margin-top:10px">
+<label>Comercio local y otros usos (m²)<input id="otros" type="text" inputmode="decimal" class="num"></label>
+</div>
+<div class="calc" id="c_libre" style="margin-top:12px"></div>
+</fieldset>
+<fieldset><legend>Vías del proyecto</legend>
+<div class="grid">
+<label>Vías: porcentaje del área bruta (%)<input id="vias_pct" type="number" min="0" max="100" step="0.1"></label>
+<label>Vías: superficie (m²)<input id="vias" type="text" inputmode="decimal" class="num"></label>
+</div>
+<p class="hint" style="margin-top:8px">Ingresa uno de los dos valores; el otro se calcula. Las secciones viales se verificarán en una versión posterior.</p>
+<div class="calc" id="c_vias"></div>
+</fieldset>
+<fieldset><legend>Lotes, manzanas y parques</legend>
+<div class="calc" id="c_lotes"></div>
+<input id="lotes" type="hidden">
+<div class="grid">
+<label><span id="l_nlotes">Número de lotes de vivienda</span><input id="nlotes" type="number" min="0" step="1"></label>
+<label><span id="l_lmin">Área de lote (m²)</span><input id="lmin" type="text" inputmode="decimal" class="num"></label>
+</div>
+<div class="calc" id="c_area" style="margin-top:10px"></div>
+<div class="grid" style="margin-top:6px;align-items:end">
+<label class="chk"><input id="absorb" type="checkbox"> Absorber el remanente sin lotizar en</label>
+<label><select id="absorbA"><option value="rec">Recreación pública</option><option value="vias">Vías locales</option><option value="edu">Educación</option><option value="otf">Otros fines</option></select></label>
+</div>
+<div class="grid" style="margin-top:10px">
+<label><span id="l_vis_pct">Lotes para VIS (%)</span><input id="vis_pct" type="number" min="0" max="100" step="0.1"></label>
+<label>Lotes para VIS (m²)<input id="vis" type="text" inputmode="decimal" class="num"></label>
+</div>
+<div class="calc" id="c_vis" style="margin-top:10px"></div>
+<div class="grid" style="margin-top:10px">
+<label><span id="l_fmin">Frente de lote (m)</span><input id="fmin" type="number" min="0" step="any"></label>
+<label><span id="l_fondo">Fondo medio de lote (m)</span><input id="fondo" type="number" min="0" step="any"></label>
+<label>Lado mayor de manzana (m)<input id="manz" type="number" min="0" step="any"></label>
+</div>
+<label class="chk"><input id="d300" type="checkbox"> Todos los lotes están a 300 m o menos de un parque</label>
+</fieldset>
+<fieldset><legend>Edificación</legend><div class="grid">
+<label>Área libre del lote (%)<input id="alib" type="number" min="0" max="100" step="1"></label>
+<label>Número de pisos<input id="pisos" type="number" min="1" step="1" inputmode="numeric"></label>
+</div>
+<p class="hint" style="margin-top:8px">Se asume una vivienda por lote en todos los tipos. Área techada por vivienda = área de lote × (1 − área libre) × pisos.</p>
+<div class="calc" id="c_edif" style="margin-top:10px"></div>
+</fieldset>
+<div class="tools"><button type="button" id="copy">Copiar resultados</button><button type="button" class="ghost" id="reset">Volver al caso de ejemplo</button></div>
+<p class="f" id="copied" aria-live="polite"></p>
+</form>
+
+<aside class="out" aria-live="polite"><div class="stick">
+<p class="f" style="margin:0 0 4px">Resumen de datos del proyecto.</p>
+<div class="big">
+<div><b id="k_db">–</b><span>hab/ha, densidad bruta</span></div>
+<div><b id="k_av">–</b><span>m²/hab de recreación pública</span></div>
+<div><b id="k_cb">–</b><span>coeficiente de edificabilidad bruto</span></div>
+</div>
+<p style="margin:0 0 8px;font-weight:700">Reparto del suelo</p>
+<div class="bar" id="bar" role="img" aria-label="Reparto del suelo del proyecto"></div>
+<div class="legend" id="legend"></div>
+<div class="sum" id="sum"></div>
+</div></aside>
+</div>
+
+<section class="band"><h2>Aportes <em>reglamentarios</em></h2>
+<p class="note">Porcentajes de la TH.010, Art. 10, sobre el área bruta menos afectaciones y reservas. Entrega según la Ley 31313, Art. 61, modificado por el DL 1674: en terreno; permuta si el aporte no alcanza el mínimo; redención en dinero solo si no cabe ninguna de las dos, y nunca para recreación en zonas con déficit. <span class="pill">Por cotejar</span> la asignación por columna de los tipos 1, 2 y 4 con el texto oficial.</p>
+<table class="stack" id="t_aportes"></table></section>
+
+<section class="band"><h2>Estándares de <em>diseño urbano</em></h2>
+<p class="note">Lotes según TH.010 y manzanas, parques y vías según GH.020. Los módulos viales son los de la versión de 2006 <span class="pill">Por cotejar</span> con el DS 006-2011-VIVIENDA.</p>
+<table class="stack" id="t_std"></table></section>
+
+<section class="band"><h2>Indicadores de <em>habitabilidad</em></h2>
+<p class="note">Población estimada = viviendas × habitantes por vivienda. La densidad neta usa solo el área de lotes de vivienda.</p>
+<table class="stack" id="t_ind"></table></section>
+
+<section class="band"><h2>Contraste <em>regional</em></h2>
+<p class="note">Qué exigiría cada norma de la región para este mismo proyecto. Es una referencia para leer los indicadores, no una obligación en el Perú.</p>
+<table class="stack" id="t_reg"></table></section>
+
+<footer>
+<p><b>hhuu.</b> Código abierto (MIT) en <a href="https://github.com/carloxmd/rne-hhuu">github.com/carloxmd/rne-hhuu</a>. Los resultados son orientativos y no reemplazan el certificado de parámetros urbanísticos ni la revisión municipal.</p>
+<p>Fuentes: RNE TH.010 y GH.020 (DS 011-2006-VIVIENDA, mod. DS 006-2011-VIVIENDA); Ley 31313 mod. DL 1674; Colombia, Decreto 1077 de 2015 Art. 2.2.3.2.7; Chile, OGUC Art. 2.2.5 y estándares CNDU/SIEDU; Argentina, Decreto-Ley 8912/77 de la Provincia de Buenos Aires; Ecuador, COOTAD Art. 424 (reforma de 2014); ONU-Hábitat, cinco principios de planificación de barrios.</p>
+</footer>
+</div>
+
+<script src="js/motor.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

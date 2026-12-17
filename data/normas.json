@@ -1,0 +1,121 @@
+{
+ "tipos": {
+  "t1": {
+   "n": "1 · R1 · unifamiliar",
+   "lote": 450,
+   "frente": 15,
+   "ap": {
+    "rec": 8,
+    "pz": 2,
+    "edu": 2,
+    "otf": 1
+   }
+  },
+  "t2": {
+   "n": "2 · R2 · unifamiliar",
+   "lote": 300,
+   "frente": 10,
+   "ap": {
+    "rec": 8,
+    "pz": 2,
+    "edu": 2,
+    "otf": 1
+   }
+  },
+  "t3": {
+   "n": "3 · R3/R4 · uni/multifamiliar",
+   "lote": 160,
+   "frente": 8,
+   "ap": {
+    "rec": 8,
+    "pz": 1,
+    "edu": 2,
+    "otf": 2
+   }
+  },
+  "t4": {
+   "n": "4 · R3/R4 · uni/multifamiliar",
+   "lote": 90,
+   "frente": 6,
+   "ap": {
+    "rec": 8,
+    "pz": 0,
+    "edu": 2,
+    "otf": 3
+   }
+  },
+  "t5": {
+   "n": "5 · construcción simultánea",
+   "lote": 0,
+   "frente": 0,
+   "ap": {
+    "rec": 8,
+    "pz": 0,
+    "edu": 2,
+    "otf": 0
+   }
+  },
+  "t6": {
+   "n": "6 · R5/R6/R8 · multifamiliar",
+   "lote": 450,
+   "frente": 15,
+   "ap": {
+    "rec": 15,
+    "pz": 2,
+    "edu": 3,
+    "otf": 4
+   }
+  },
+  "club": {
+   "n": "Vivienda tipo club",
+   "lote": 0,
+   "frente": 0,
+   "ap": {
+    "rec": 0,
+    "pz": 0,
+    "edu": 1,
+    "otf": 1
+   },
+   "club": true
+  }
+ },
+ "aporteNombre": {
+  "rec": "Recreación pública",
+  "pz": "Parques zonales",
+  "edu": "Educación",
+  "otf": "Otros fines"
+ },
+ "parque": {
+  "min": 800,
+  "concHa": 10,
+  "concPct": 30,
+  "ancho": 25,
+  "dist": 300
+ },
+ "manzana": {
+  "max": 200
+ },
+ "lote": {
+  "fondoMin": 15,
+  "fondoFrenteMax": 4
+ },
+ "vias": {
+  "p": {
+   "ver": 1.8,
+   "est": 2.2,
+   "cal": 3,
+   "n": "principal"
+  },
+  "s": {
+   "ver": 1.2,
+   "est": 1.8,
+   "cal": 2.7,
+   "n": "secundaria"
+  }
+ },
+ "club": {
+  "areaMin": 10000,
+  "vivHa": 25
+ },
+ "vis": 10
+}
