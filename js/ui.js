@@ -101,5 +101,4 @@ $('reset').addEventListener('click',()=>{manN=false;load(EJEMPLO);render()});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copied').textContent='Resultados copiados como tabla.'}catch(e){$('copied').textContent='No se pudo copiar en este navegador.'}});
 render();
 }
-fetch('data/normas.json').then(r=>r.json()).then(n=>{usarNormas(n);iniciar()})
- .catch(()=>{document.querySelector('.lead').textContent='No se pudieron cargar los parámetros normativos (data/normas.json). Abre la página desde un servidor web o desde GitHub Pages.'});
+fetch('data/normas.json?v=1.1.1').then(r=>r.json()).then(n=>{usarNormas(n);iniciar()},()=>{document.querySelector('.lead').textContent='No se pudieron cargar los parámetros normativos (data/normas.json). Abre la página desde un servidor web o desde GitHub Pages.'});
