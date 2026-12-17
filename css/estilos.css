@@ -10,15 +10,6 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header.top{border-bottom:1px solid var(--line);padding:18px 0}
-.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700}
-.brand i{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;font-style:normal;font-size:15px}
-.tag{font-size:12px;background:var(--sage);border-radius:4px;padding:2px 6px;font-weight:400;color:var(--muted)}
-.kick{font-size:13px;color:var(--muted);margin:40px 0 8px}
-h1{font-size:clamp(34px,5.5vw,56px);line-height:1.05;font-weight:500;margin:0 0 14px;text-wrap:balance}
-h1 em{font-family:Georgia,serif;font-weight:400}
-.lead{color:var(--muted);max-width:62ch;margin:0 0 28px}
 .main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:clip;background:var(--card)}
 .inputs{padding:22px}.out{background:var(--sage);padding:22px}
 fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 6px}
@@ -51,6 +42,7 @@ section.band{padding:36px 0 8px}
 h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:500}
 h2 em{font-family:Georgia,serif;font-weight:400}
 .note{color:var(--muted);font-size:14px;max-width:80ch;margin:0 0 14px}
+.note a{color:inherit}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--muted);font-weight:400;background:var(--sage)}
@@ -60,10 +52,9 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 button{font:15px Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
 button.ghost{background:transparent;color:var(--ink)}
 details{margin-top:10px}summary{cursor:pointer;font-size:14px}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:13px}
-footer a,.note a{color:inherit}
+
 .pill{display:inline-block;background:var(--accent);color:#243d35;border-radius:4px;padding:1px 6px;font-size:12px}
-@media(min-width:861px){.stick{position:sticky;top:16px}}
+@media(min-width:861px){.stick{position:sticky;top:80px}}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
 @media(max-width:600px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.bar div{transition:flex-basis .35s ease}}
