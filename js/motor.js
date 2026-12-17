@@ -36,8 +36,7 @@ function estandares(d){
  add('Cuadro de áreas cuadra con el área bruta','= '+fm(d.bruta,0)+' m²',fm(balance,0)+' m²',Math.abs(balance-d.bruta)<=1,'Control interno');
  if(t.lote){add('Lote mínimo','≥ '+t.lote+' m²',fm(d.lmin,1)+' m²',d.lmin>=t.lote,'TH.010 Art. 9');
   add('Frente mínimo','≥ '+t.frente+' m',fm(d.fmin,2)+' m',d.fmin>=t.frente,'TH.010 Art. 9');}
- if(d.fondo&&d.fmin){add('Fondo medio del lote','≥ '+NORMAS.lote.fondoMin+' m y ≤ 4 × frente ('+fm(4*d.fmin,1)+' m)',fm(d.fondo,1)+' m',d.fondo>=NORMAS.lote.fondoMin&&d.fondo<=4*d.fmin,'GH.020');}
- if(d.manz)add('Lado mayor de manzana','≤ '+NORMAS.manzana.max+' m',fm(d.manz,0)+' m',d.manz<=NORMAS.manzana.max,'GH.020');
+  if(d.manz)add('Distancia entre intersecciones (lado de manzana)','entre '+NORMAS.manzana.min+' y '+NORMAS.manzana.max+' m',fm(d.manz,0)+' m',d.manz>=NORMAS.manzana.min&&d.manz<=NORMAS.manzana.max,'GH.020 Art. 15');
  if(d.rec>0){
   add('Distancia de lotes a un parque','≤ '+P.dist+' m',d.d300?'Declarado':'No declarado',d.d300,'GH.020 Art. 28');
   if(d.bruta>P.concHa*1e4){const req=(d.bruta-d.desc)*(t.ap.rec||0)/100;add('Área concentrada de recreación (habilitación > '+P.concHa+' ha)','Un área ≥ '+P.concPct+'% del aporte exigido ('+fm(req*P.concPct/100,0)+' m²)','Por verificar en plano',null,'GH.020 Art. 30')}}

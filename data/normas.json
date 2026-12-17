@@ -23,7 +23,7 @@
    }
   },
   "t3": {
-   "n": "3 · R3/R4 · uni/multifamiliar",
+   "n": "3 · R3 · uni/multifamiliar",
    "lote": 160,
    "frente": 8,
    "ap": {
@@ -34,7 +34,7 @@
    }
   },
   "t4": {
-   "n": "4 · R3/R4 · uni/multifamiliar",
+   "n": "4 · R4 · uni/multifamiliar",
    "lote": 90,
    "frente": 6,
    "ap": {
@@ -45,7 +45,7 @@
    }
   },
   "t5": {
-   "n": "5 · construcción simultánea",
+   "n": "5 · R3 a R8 · construcción simultánea",
    "lote": 0,
    "frente": 0,
    "ap": {
@@ -93,17 +93,14 @@
   "dist": 300
  },
  "manzana": {
-  "max": 200
- },
- "lote": {
-  "fondoMin": 15,
-  "fondoFrenteMax": 4
+  "min": 40,
+  "max": 300
  },
  "vias": {
   "p": {
    "ver": 1.8,
-   "est": 2.2,
-   "cal": 3,
+   "est": 2.4,
+   "cal": 3.6,
    "n": "principal"
   },
   "s": {
@@ -117,5 +114,6 @@
   "areaMin": 10000,
   "vivHa": 25
  },
- "vis": 10
+ "vis": 10,
+ "_fuentes": "TH.010 (DS 011-2006, Art. 9, 10, 24, 25, 31); GH.020 (DS 006-2011-VIVIENDA, Art. 8, 15, 27 a 30); Ley 31313 Art. 49 y 61 (mod. DL 1674)"
 }

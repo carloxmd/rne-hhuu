@@ -10,7 +10,7 @@
 
 </head>
 <body>
-<header class="top"><div class="wrap brand"><i>↗</i>hhuu. <span class="tag">v1.0</span></div></header>
+<header class="top"><div class="wrap brand"><i>↗</i>hhuu. <span class="tag">v1.1</span></div></header>
 <div class="wrap">
 <p class="kick">Habilitaciones urbanas residenciales · RNE TH.010 y GH.020 · Ley 31313</p>
 <h1>Del cuadro de áreas a la <em>ciudad habitable.</em></h1>
@@ -62,8 +62,8 @@
 <div class="calc" id="c_vis" style="margin-top:10px"></div>
 <div class="grid" style="margin-top:10px">
 <label><span id="l_fmin">Frente de lote (m)</span><input id="fmin" type="number" min="0" step="any"></label>
-<label><span id="l_fondo">Fondo medio de lote (m)</span><input id="fondo" type="number" min="0" step="any"></label>
-<label>Lado mayor de manzana (m)<input id="manz" type="number" min="0" step="any"></label>
+<label>Fondo medio de lote (m, referencial)<input id="fondo" type="number" min="0" step="any"></label>
+<label>Distancia entre intersecciones (m, 40 a 300)<input id="manz" type="number" min="0" step="any"></label>
 </div>
 <label class="chk"><input id="d300" type="checkbox"> Todos los lotes están a 300 m o menos de un parque</label>
 </fieldset>
@@ -93,11 +93,11 @@
 </div>
 
 <section class="band"><h2>Aportes <em>reglamentarios</em></h2>
-<p class="note">Porcentajes de la TH.010, Art. 10, sobre el área bruta menos afectaciones y reservas. Entrega según la Ley 31313, Art. 61, modificado por el DL 1674: en terreno; permuta si el aporte no alcanza el mínimo; redención en dinero solo si no cabe ninguna de las dos, y nunca para recreación en zonas con déficit. <span class="pill">Por cotejar</span> la asignación por columna de los tipos 1, 2 y 4 con el texto oficial.</p>
+<p class="note">Porcentajes de la TH.010, Art. 10, sobre el área bruta menos afectaciones y reservas. Entrega según la Ley 31313, Art. 61, modificado por el DL 1674: en terreno; permuta si el aporte no alcanza el mínimo; redención en dinero solo si no cabe ninguna de las dos, y nunca para recreación en zonas con déficit. Cuadro cotejado con el texto oficial de la TH.010.</p>
 <table class="stack" id="t_aportes"></table></section>
 
 <section class="band"><h2>Estándares de <em>diseño urbano</em></h2>
-<p class="note">Lotes según TH.010 y manzanas, parques y vías según GH.020. Los módulos viales son los de la versión de 2006 <span class="pill">Por cotejar</span> con el DS 006-2011-VIVIENDA.</p>
+<p class="note">Lotes según TH.010 (Art. 9) y manzanas, parques y vías según la GH.020 (DS 006-2011-VIVIENDA). Desde esta versión el fondo de lote es solo referencial: ninguna de las dos normas fija un mínimo.</p>
 <table class="stack" id="t_std"></table></section>
 
 <section class="band"><h2>Indicadores de <em>habitabilidad</em></h2>

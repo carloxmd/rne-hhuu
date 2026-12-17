@@ -21,10 +21,10 @@ const stx={ok:'Cumple',warn:'Revisar',bad:'No cumple'};
 let last='';
 let manN=false;
 /* mínimos normativos de las medidas de lote según el tipo */
-function minimos(tipo){const T=NORMAS.tipos[tipo];return{lmin:T.lote||0,fmin:T.frente||0,fondo:T.lote?NORMAS.lote.fondoMin:0}}
+function minimos(tipo){const T=NORMAS.tipos[tipo];return{lmin:T.lote||0,fmin:T.frente||0}}
 function sync(d){
  const E=estimados(d),T=NORMAS.tipos[d.tipo],disp=Math.max(0,Math.floor(E.dispLotes*100)/100),M=minimos(d.tipo);
- d.lmin=Math.max(d.lmin,M.lmin);d.fmin=Math.max(d.fmin,M.fmin);if(d.fondo)d.fondo=Math.max(d.fondo,M.fondo);
+ d.lmin=Math.max(d.lmin,M.lmin);d.fmin=Math.max(d.fmin,M.fmin);
  d.disp=disp;d.E=E;
  if(d.lmin>0){const mx=Math.floor(disp/d.lmin);d.maxN=mx;
   if(!manN||d.nlotes>mx){d.nlotes=mx;if($('nlotes')!==document.activeElement||+$('nlotes').value>mx)$('nlotes').value=mx}
@@ -51,7 +51,7 @@ function render(){
  $('l_nlotes').textContent='Número de lotes de vivienda'+(d.lmin?' (máx. '+fm(d.maxN,0)+')':'');
  $('l_lmin').textContent='Área de lote (m²'+(M.lmin?', mín. '+M.lmin:'')+')';
  $('l_fmin').textContent='Frente de lote (m'+(M.fmin?', mín. '+M.fmin:'')+')';
- $('l_fondo').textContent='Fondo medio de lote (m'+(M.fondo?', mín. '+M.fondo:'')+')';
+ 
  const rem=d.rem,AN={rec:'recreación pública',vias:'vías locales',edu:'educación',otf:'otros fines'};
  $('absorbA').disabled=!d.absorb;
  $('c_area').innerHTML=tile(fm(d.lotes,0)+' m²',d.lmin?'área de lotes de vivienda empleada ('+fm(d.nlotes,0)+' × '+fm(d.lmin,0)+' m²)':'área de lotes de vivienda (todo el disponible)')+tile(fm(rem,0)+' m²',d.absorbed?'remanente sumado a '+AN[d.absorbA]+' (queda 0 m² sin lotizar)':'remanente sin lotizar ('+fm(div(rem,d.disp)*100,1)+'% del disponible)');
@@ -80,14 +80,13 @@ function tipoDefaults(){
  const d=read(),t=NORMAS.tipos[d.tipo],base=Math.max(d.bruta-d.desc,0);
  for(const k of ['rec','pz','edu','otf']){setv(k,Math.round(base*t.ap[k]/100*100)/100);$('r_'+k).checked=false}
  const d2=read(),E=estimados(d2);
- if(t.lote){setv('lmin',t.lote);$('fmin').value=t.frente;$('fondo').value=Math.max(NORMAS.lote.fondoMin,+(t.lote/t.frente).toFixed(2));
+ if(t.lote){setv('lmin',t.lote);$('fmin').value=t.frente;$('fondo').value=+(t.lote/t.frente).toFixed(2);
   $('nlotes').value=Math.max(0,E.maxLotes)}
- $('manz').value=NORMAS.manzana.max;
  
 }
 $('tipo').addEventListener('change',()=>{manN=false;tipoDefaults()});
 $('vis_pct').addEventListener('input',()=>{const b=num($('bruta').value)-num($('desc').value),pc=num($('vis_pct').value);setv('vis',Math.round(b*pc/100*100)/100)});
-for(const id of ['lmin','fmin','fondo'])$(id).addEventListener('change',()=>{const m=minimos($('tipo').value)[id],el=$(id);if(el.value!==''&&num(el.value)<m)setv(id,m);render()});
+for(const id of ['lmin','fmin'])$(id).addEventListener('change',()=>{const m=minimos($('tipo').value)[id],el=$(id);if(el.value!==''&&num(el.value)<m)setv(id,m);render()});
 $('vias_pct').addEventListener('input',()=>{const b=num($('bruta').value),pc=num($('vias_pct').value);setv('vias',Math.round(b*pc/100*100)/100)});
 F.addEventListener('focusout',e=>{const el=e.target;if(el.classList&&el.classList.contains('num')&&el.value!=='')el.value=fin(num(el.value))});
 F.addEventListener('input',e=>{const el=e.target;if(!el.classList||!el.classList.contains('num'))return;
