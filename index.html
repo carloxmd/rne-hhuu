@@ -6,7 +6,7 @@
 <title>hhuu · Habilitaciones urbanas</title>
 <meta name="claude:search" content="Calculadora de habilitaciones urbanas residenciales según el Reglamento Nacional de Edificaciones del Perú. Se ingresa el cuadro de áreas de un proyecto y la página calcula aportes reglamentarios, verifica lotes y vías, y muestra indicadores de densidad, edificabilidad y área verde por habitante, con contraste frente a normas de otros países de la región. Estilo sobrio de herramienta técnica, fondo papel y tinta verde.">
 <link rel="stylesheet" href="https://carloxmd.github.io/marca/marca.css?v=1">
-<link rel="stylesheet" href="css/estilos.css?v=1.2">
+<link rel="stylesheet" href="css/estilos.css?v=1.2.0">
 
 
 </head>
@@ -16,7 +16,7 @@
     <a class="mc-brand" href="./" aria-label="hhuu., inicio">
       <span class="mc-logo" aria-hidden="true">↗</span>
       <span class="mc-name">hhuu.</span>
-      <span class="mc-ver">v1.1.1</span>
+      <span class="mc-ver" id="ver">v1.2.0</span>
     </a>
     <a class="mc-back" href="https://carloxmd.github.io/">
       <span aria-hidden="true">←</span>
@@ -29,6 +29,8 @@
   <p class="mc-eyebrow">Habilitaciones urbanas / RNE TH.010 y GH.020 / Ley 31313</p>
   <h1 class="mc-title">Del cuadro de áreas a la <em>ciudad habitable</em>.</h1>
   <p class="mc-lead">Ingresa el cuadro de áreas de tu habilitación. La calculadora verifica aportes y estándares del RNE y mide densidad, edificabilidad y espacio público por habitante.</p>
+<div class="tools top-tools"><button type="button" class="ghost" id="reset">Cargar ejemplo</button><button type="button" class="ghost" id="clear">Limpiar</button><button type="button" id="pdf">Ficha PDF</button></div>
+<p class="f" id="copied" aria-live="polite"></p>
 </section>
 
 <div class="main">
@@ -89,8 +91,6 @@
 <p class="hint" style="margin-top:8px">Se asume una vivienda por lote en todos los tipos. Área techada por vivienda = área de lote × (1 − área libre) × pisos.</p>
 <div class="calc" id="c_edif" style="margin-top:10px"></div>
 </fieldset>
-<div class="tools"><button type="button" id="copy">Copiar resultados</button><button type="button" class="ghost" id="reset">Volver al caso de ejemplo</button></div>
-<p class="f" id="copied" aria-live="polite"></p>
 </form>
 
 <aside class="out" aria-live="polite"><div class="stick">
@@ -140,7 +140,11 @@
   </div>
 </footer>
 
-<script src="js/motor.js?v=1.1.1"></script>
-<script src="js/ui.js?v=1.1.1"></script>
+<div id="pv" hidden role="dialog" aria-modal="true" aria-label="Vista previa de la ficha"><div class="pvbar"><b>Vista previa · ficha A4 (2 páginas)</b><button type="button" id="bDl">Descargar PDF</button><button type="button" class="ghost" id="bPvX">Cerrar</button><p id="pvMsg" aria-live="polite"></p></div><div id="pvScroll"><div id="pvBox"><div id="pvWrap" class="fx"></div></div></div></div>
+<script src="js/vendor/jspdf-4.2.1.umd.min.js"></script>
+<script src="js/vendor/html2canvas-1.4.1.min.js"></script>
+<script src="js/ficha.js?v=1.2.0"></script>
+<script src="js/motor.js?v=1.2.0"></script>
+<script src="js/ui.js?v=1.2.0"></script>
 </body>
 </html>

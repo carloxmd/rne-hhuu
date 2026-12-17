@@ -12,6 +12,7 @@ Herramienta web para verificar, desde el cuadro de áreas, una habilitación urb
 - **Edificación** (1 vivienda por lote): área techada por vivienda según área libre y número de pisos.
 - **Indicadores**: población, densidad poblacional y habitacional bruta y neta, coeficiente de edificabilidad bruto y neto, espacio público por habitante y reparto del suelo.
 - **Contraste regional**: Colombia, Chile, Argentina, Ecuador y ONU-Hábitat.
+- **Ficha PDF**: vista previa A4 de dos páginas con todos los resultados, descargable en PDF.
 
 ## Normas consideradas
 
@@ -37,6 +38,8 @@ css/estilos.css     estilos
 data/normas.json    parámetros normativos (editar aquí si cambia la norma)
 js/motor.js         funciones puras de cálculo, sin DOM
 js/ui.js            interfaz
+js/ficha.js         ficha A4 (vista previa y PDF)
+js/vendor/          jsPDF 4.2.1 y html2canvas 1.4.1 (MIT), para descargar la ficha en PDF
 ```
 
 `data/normas.json` se carga con `fetch`, por lo que la página debe abrirse desde un servidor web (GitHub Pages o, en local, `python -m http.server`).

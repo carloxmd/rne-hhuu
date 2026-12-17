@@ -16,9 +16,9 @@ const fin=x=>x===''||x==null?'':Number(x).toLocaleString('en-US',{maximumFractio
 function setv(id,x){const el=$(id);el.value=el.classList.contains('num')?fin(x):x}
 function load(o){for(const k of KEYS){const el=$(k);if(el.type==='checkbox')el.checked=!!o[k];else setv(k,o[k]??'')}}
 function read(){const d={};for(const k of KEYS){const el=$(k);d[k]=el.type==='checkbox'?el.checked:el.tagName==='SELECT'?el.value:num(el.value)}d.hpv=Math.max(1,Math.round(d.hpv));d.vxl=1;d.pisos=Math.max(1,Math.round(d.pisos));d.alib=Math.min(100,Math.max(0,d.alib));d.nviv=d.nlotes*d.vxl;d.techada=d.nviv*d.atv;for(const k of ['rec','pz','edu','otf']){d['a_'+k]=d[k];if(d['r_'+k])d[k]=0}return d}
+let LAST=null;
 const SEG=[['lotes','Lotes de vivienda','#c9b98f'],['remSL','Remanente sin lotizar','repeating-linear-gradient(45deg,#e9e2cc 0 4px,#c9b98f 4px 6px)'],['vias','Vías locales','#8f9a94'],['rec','Recreación pública','#5f9a5b'],['pz','Parques zonales','#2f6b45'],['edu','Educación','#e0b84a'],['otf','Otros fines','#c97b4a'],['otros','Comercio y otros usos','#9fb3c8'],['desc','Afectaciones','#d4d9cf']];
 const stx={ok:'Cumple',warn:'Revisar',bad:'No cumple'};
-let last='';
 let manN=false;
 /* mínimos normativos de las medidas de lote según el tipo */
 function minimos(tipo){const T=NORMAS.tipos[tipo];return{lmin:T.lote||0,fmin:T.frente||0}}
@@ -66,12 +66,12 @@ function render(){
  $('bar').innerHTML=SEG.filter(s=>d[s[0]]>0).map(s=>`<div style="flex:0 0 ${d[s[0]]/tot*100}%;background:${s[2]}" title="${s[1]}"></div>`).join('');
  $('legend').innerHTML=SEG.filter(s=>d[s[0]]>0).map(s=>`<span><i style="background:${s[2]}"></i>${s[1]}<b>${fm(d[s[0]],0)} m²</b><em>${fm(d[s[0]]/tot*100,1)}%</em></span>`).join('');
  const nA=A.filter(a=>a.st!=='ok').length,nS=S.filter(s=>s.st==='bad').length,nR=R.filter(s=>s.st==='ok').length;
- $('sum').innerHTML=`<p><span class="st ${nA?'bad':'ok'}">${nA?nA+' aporte(s) por resolver':'Aportes completos'}</span> · ${fm(A.reduce((s,a)=>s+a.ex,0),0)} m² exigidos</p><p><span class="st ${nS?'bad':'ok'}">${nS?nS+' estándar(es) no cumplen':'Estándares verificados'}</span> · ${S.filter(s=>s.st==='warn').length} por revisar</p><p>Contraste regional: cumpliría ${nR} de ${R.length} referencias.</p>`;
+ if(!d.bruta)$('sum').innerHTML='<p>Ingresa el área bruta del terreno para ver los resultados.</p>';else $('sum').innerHTML=`<p><span class="st ${nA?'bad':'ok'}">${nA?nA+' aporte(s) por resolver':'Aportes completos'}</span> · ${fm(A.reduce((s,a)=>s+a.ex,0),0)} m² exigidos</p><p><span class="st ${nS?'bad':'ok'}">${nS?nS+' estándar(es) no cumplen':'Estándares verificados'}</span> · ${S.filter(s=>s.st==='warn').length} por revisar</p><p>Contraste regional: cumpliría ${nR} de ${R.length} referencias.</p>`;
  $('t_aportes').innerHTML='<thead><tr><th>Aporte</th><th class="n">%</th><th class="n">Exigido (m²)</th><th class="n">Entregado (m²)</th><th>Forma de entrega</th><th>Estado</th></tr></thead><tbody>'+A.map(a=>`<tr><td>${a.nombre}</td><td class="n">${a.p}%</td><td class="n">${fm(a.ex,1)}</td><td class="n">${fm(a.en,1)}</td><td>${a.modo}</td><td><span class="st ${a.st}">${a.txt}</span></td></tr>`).join('')+'</tbody>';
  $('t_std').innerHTML='<thead><tr><th>Verificación</th><th>Exigencia</th><th>Proyecto</th><th>Estado</th><th>Norma</th></tr></thead><tbody>'+S.map(s=>`<tr><td>${s.n}</td><td>${s.req}</td><td>${s.val}</td><td><span class="st ${s.st}">${stx[s.st]}</span></td><td class="f">${s.ref}</td></tr>`).join('')+'</tbody>';
  $('t_ind').innerHTML='<thead><tr><th>Indicador</th><th class="n">Valor</th><th>Unidad</th><th>Fórmula</th></tr></thead><tbody>'+L.map(x=>`<tr><td>${x[0]}</td><td class="n">${fm(x[1],x[4])}</td><td>${x[2]||'—'}</td><td class="f">${x[3]}</td></tr>`).join('')+'</tbody>';
  $('t_reg').innerHTML='<thead><tr><th>País</th><th>Norma o estándar</th><th>Exigiría</th><th>Proyecto</th><th>Lectura</th></tr></thead><tbody>'+R.map(r=>`<tr><td>${r.pais}</td><td>${r.norma}</td><td>${r.exige}</td><td>${r.proy}</td><td><span class="st ${r.st}">${r.st==='ok'?'Alcanza':'No alcanza'}</span></td></tr>`).join('')+'</tbody>';
- last=[['Aportes'],...A.map(a=>[a.nombre,a.p+'%',fm(a.ex,1),fm(a.en,1),a.txt]),[],['Estándares'],...S.map(s=>[s.n,s.req,s.val,stx[s.st]]),[],['Indicadores'],...L.map(x=>[x[0],fm(x[1],x[4]),x[2]]),[],['Contraste regional'],...R.map(r=>[r.pais,r.norma,r.exige,r.proy])].map(r=>r.join('\t')).join('\n');
+ LAST=d.bruta?{d,A,S,I,R,E,T}:null;if(!$('pv').hidden)showPv();
  try{localStorage.setItem('rne-hhuu',JSON.stringify(read()))}catch(e){}
 }
 let saved=null;try{saved=JSON.parse(localStorage.getItem('rne-hhuu'))}catch(e){}
@@ -97,8 +97,24 @@ F.addEventListener('input',e=>{const el=e.target;if(!el.classList||!el.classList
 },true);
 F.addEventListener('input',e=>{const id=e.target.id;if(id==='nlotes'){const d=read(),E=estimados(d),l=Math.max(d.lmin,minimos(d.tipo).lmin);manN=l?(+e.target.value<Math.floor(Math.max(0,E.dispLotes)/l)):true}if(id==='lmin')manN=false});
 F.addEventListener('input',render);F.addEventListener('change',render);
-$('reset').addEventListener('click',()=>{manN=false;load(EJEMPLO);render()});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copied').textContent='Resultados copiados como tabla.'}catch(e){$('copied').textContent='No se pudo copiar en este navegador.'}});
+$('reset').addEventListener('click',()=>{manN=false;load(EJEMPLO);render();$('copied').textContent='Se cargó el caso de ejemplo.'});
+$('clear').addEventListener('click',()=>{manN=false;const t=$('tipo').value;
+ for(const k of KEYS){const el=$(k);if(el.type==='checkbox')el.checked=false;else if(el.tagName!=='SELECT')el.value=''}
+ $('tipo').value=t;$('absorbA').value='rec';$('vias_pct').value='';$('vis_pct').value='';render();$('copied').textContent='Formulario vacío. Empieza por el área bruta del terreno.';$('bruta').focus()});
+function fitPv(){const W=794,k=Math.min(1,($('pvScroll').clientWidth-24)/W),p=$('pvWrap'),b=$('pvBox');p.style.transform=`scale(${k})`;b.style.width=W*k+'px';b.style.height=p.offsetHeight*k+'px'}
+function showPv(){if(!LAST){$('pvWrap').innerHTML='';$('bDl').disabled=true;$('pvMsg').textContent='Ingresa el área bruta del terreno para generar la ficha.';return}$('bDl').disabled=false;$('pvWrap').innerHTML=Ficha.html(LAST,SEG,$('ver').textContent);fitPv()}
+$('pdf').addEventListener('click',()=>{$('pv').hidden=false;$('pvMsg').textContent='';showPv();$('bPvX').focus()});
+$('bPvX').addEventListener('click',()=>{$('pv').hidden=true;$('pdf').focus()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pv').hidden)$('bPvX').click()});
+addEventListener('resize',()=>{if(!$('pv').hidden)fitPv()});
+let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}})();
+$('bDl').addEventListener('click',async()=>{const msg=$('pvMsg'),btn=$('bDl');if(!LAST)return;btn.disabled=true;msg.textContent='Generando PDF…';
+ try{const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4',compress:true});const pages=[...$('pvWrap').querySelectorAll('.page')];
+  for(let i=0;i<pages.length;i++){const cv=await html2canvas(pages[i],{scale:2.5,backgroundColor:'#ffffff',logging:false,onclone:doc=>{doc.getElementById('pvWrap').style.transform='none'}});if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297)}
+  const blob=pdf.output('blob'),nm='ficha-hhuu-'+new Date().toISOString().slice(0,10)+'.pdf';
+  if(dl){try{await dl.save({filename:nm,data:blob});msg.textContent='PDF listo.'}catch(e){msg.textContent=e&&e.code==='declined'?'Descarga cancelada.':e&&e.code==='rate_limited'?'Hay una descarga pendiente; intenta de nuevo en unos segundos.':'No se pudo guardar el PDF en esta vista ('+(e&&e.code||'error')+').'}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg.textContent='PDF generado.'}
+ }catch(e){msg.textContent='No se pudo generar el PDF: '+(e&&e.message||e)}finally{btn.disabled=false}});
 render();
 }
-fetch('data/normas.json?v=1.1.1').then(r=>r.json()).then(n=>{usarNormas(n);iniciar()},()=>{document.querySelector('.lead').textContent='No se pudieron cargar los parámetros normativos (data/normas.json). Abre la página desde un servidor web o desde GitHub Pages.'});
+fetch('data/normas.json?v=1.2.0').then(r=>r.json()).then(n=>{usarNormas(n);iniciar()},()=>{document.querySelector('.mc-lead,.lead').textContent='No se pudieron cargar los parámetros normativos (data/normas.json). Abre la página desde un servidor web o desde GitHub Pages.'});
