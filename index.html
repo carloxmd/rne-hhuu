@@ -5,16 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hhuu · Habilitaciones urbanas</title>
 <meta name="claude:search" content="Calculadora de habilitaciones urbanas residenciales según el Reglamento Nacional de Edificaciones del Perú. Se ingresa el cuadro de áreas de un proyecto y la página calcula aportes reglamentarios, verifica lotes y vías, y muestra indicadores de densidad, edificabilidad y área verde por habitante, con contraste frente a normas de otros países de la región. Estilo sobrio de herramienta técnica, fondo papel y tinta verde.">
-<link rel="stylesheet" href="css/estilos.css?v=1.1.1">
+<link rel="stylesheet" href="https://carloxmd.github.io/marca/marca.css?v=1">
+<link rel="stylesheet" href="css/estilos.css?v=1.2">
 
 
 </head>
 <body>
-<header class="top"><div class="wrap brand"><i>↗</i>hhuu. <span class="tag">v1.1.1</span></div></header>
-<div class="wrap">
-<p class="kick">Habilitaciones urbanas residenciales · RNE TH.010 y GH.020 · Ley 31313</p>
-<h1>Del cuadro de áreas a la <em>ciudad habitable.</em></h1>
-<p class="lead">Ingresa el cuadro de áreas de tu habilitación. La calculadora verifica aportes y estándares del RNE y mide densidad, edificabilidad y espacio público por habitante.</p>
+<header class="mc-bar">
+  <div class="mc-wrap">
+    <a class="mc-brand" href="./" aria-label="hhuu., inicio">
+      <span class="mc-logo" aria-hidden="true">↗</span>
+      <span class="mc-name">hhuu.</span>
+      <span class="mc-ver">v1.1.1</span>
+    </a>
+    <a class="mc-back" href="https://carloxmd.github.io/">
+      <span aria-hidden="true">←</span>
+      <span class="mc-long">Todas las herramientas</span><span class="mc-short">Inicio</span>
+    </a>
+  </div>
+</header>
+<main class="mc-wrap">
+<section class="mc-hero">
+  <p class="mc-eyebrow">Habilitaciones urbanas / RNE TH.010 y GH.020 / Ley 31313</p>
+  <h1 class="mc-title">Del cuadro de áreas a la <em>ciudad habitable</em>.</h1>
+  <p class="mc-lead">Ingresa el cuadro de áreas de tu habilitación. La calculadora verifica aportes y estándares del RNE y mide densidad, edificabilidad y espacio público por habitante.</p>
+</section>
 
 <div class="main">
 <form class="inputs" id="f" autocomplete="off">
@@ -108,11 +123,22 @@
 <p class="note">Qué exigiría cada norma de la región para este mismo proyecto. Es una referencia para leer los indicadores, no una obligación en el Perú.</p>
 <table class="stack" id="t_reg"></table></section>
 
-<footer>
-<p><b>hhuu.</b> Código abierto (MIT) en <a href="https://github.com/carloxmd/rne-hhuu">github.com/carloxmd/rne-hhuu</a>. Los resultados son orientativos y no reemplazan el certificado de parámetros urbanísticos ni la revisión municipal.</p>
-<p>Fuentes: RNE TH.010 y GH.020 (DS 011-2006-VIVIENDA, mod. DS 006-2011-VIVIENDA); Ley 31313 mod. DL 1674; Colombia, Decreto 1077 de 2015 Art. 2.2.3.2.7; Chile, OGUC Art. 2.2.5 y estándares CNDU/SIEDU; Argentina, Decreto-Ley 8912/77 de la Provincia de Buenos Aires; Ecuador, COOTAD Art. 424 (reforma de 2014); ONU-Hábitat, cinco principios de planificación de barrios.</p>
+</main>
+
+<footer class="mc-foot">
+  <div class="mc-wrap">
+    <p class="mc-foot-id"><b>hhuu.</b> <span>Del cuadro de áreas a la ciudad habitable.</span></p>
+    <div class="mc-foot-notes">
+      <p>Los resultados son orientativos y no reemplazan el certificado de parámetros urbanísticos ni la revisión municipal. Código abierto (MIT).</p>
+      <p>Fuentes: RNE TH.010 y GH.020 (DS 011-2006-VIVIENDA, mod. DS 006-2011-VIVIENDA); Ley 31313 mod. DL 1674; Colombia, Decreto 1077 de 2015 Art. 2.2.3.2.7; Chile, OGUC Art. 2.2.5 y estándares CNDU/SIEDU; Argentina, Decreto-Ley 8912/77 de la Provincia de Buenos Aires; Ecuador, COOTAD Art. 424 (reforma de 2014); ONU-Hábitat, cinco principios de planificación de barrios.</p>
+    </div>
+    <p class="mc-foot-meta">
+      <span>MSc. Arq. Carlos Morales Dávila</span>
+      <a href="https://github.com/carloxmd/rne-hhuu">Código en GitHub</a>
+      <a href="https://carloxmd.github.io/">Todas las herramientas</a>
+    </p>
+  </div>
 </footer>
-</div>
 
 <script src="js/motor.js?v=1.1.1"></script>
 <script src="js/ui.js?v=1.1.1"></script>
